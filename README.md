@@ -164,3 +164,12 @@ Content-Type: application/json
   "soldCount": 1240
 }
 ```
+
+## Update and Delete a Product
+
+```
+PUT /api/products/{id}
+DELETE /api/products/{id}
+```
+
+`PUT` takes the same body as indexing and replaces the whole product: send every field, missing ones are removed. `createdAt` is kept. `DELETE` returns `204`. Both return `404` when the product does not exist.

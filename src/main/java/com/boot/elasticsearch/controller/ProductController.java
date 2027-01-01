@@ -60,4 +60,25 @@ public class ProductController {
         }
         return ResponseEntity.ok(productRepository.save(product));
     }
+
+    /** Replace a product; fields missing from the body are removed, createdAt is kept. */
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> update(@PathVariable String id, @RequestBody Product product) {
+        return productRepository.findById(id)
+                .map(existing -> {
+                    product.setId(id);
+                    product.setCreatedAt(existing.getCreatedAt());
+                    return ResponseEntity.ok(productRepository.save(product));
+                })
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable String id) {
+        if (!productRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        productRepository.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
 }
