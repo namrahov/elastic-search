@@ -1,6 +1,7 @@
 package com.boot.elasticsearch.controller;
 
 import com.boot.elasticsearch.document.Product;
+import com.boot.elasticsearch.dto.ProductCursorResponse;
 import com.boot.elasticsearch.dto.ProductSearchResponse;
 import com.boot.elasticsearch.repository.ProductRepository;
 import com.boot.elasticsearch.service.ProductSearchService;
@@ -31,6 +32,22 @@ public class ProductController {
             @RequestParam(defaultValue = "relevance") String sort) {
 
         return ResponseEntity.ok(productSearchService.search(q, page, size, sort));
+    }
+
+    /**
+     * Same search with a cursor instead of page numbers (infinite scroll).
+     *
+     * GET /api/products/search/cursor?q=iphone&size=20&sort=relevance
+     * then repeat with &cursor={nextCursor} until nextCursor is null
+     */
+    @GetMapping("/search/cursor")
+    public ResponseEntity<ProductCursorResponse> searchByCursor(
+            @RequestParam String q,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "relevance") String sort,
+            @RequestParam(required = false) String cursor) {
+
+        return ResponseEntity.ok(productSearchService.searchByCursor(q, size, sort, cursor));
     }
 
     /** Index a single product (useful for manual testing). */

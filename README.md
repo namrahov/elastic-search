@@ -71,6 +71,29 @@ GET http://localhost:8080/api/products/search?q=sony&page=1&size=20&sort=relevan
 }
 ```
 
+## Cursor Search API
+
+Same search for infinite scroll: no page numbers, no 10 000 result limit, and no duplicates when products are added in between.
+
+```
+GET /api/products/search/cursor?q={query}&size={size}&sort={sort}&cursor={cursor}
+```
+
+1. Send the first request without `cursor`.
+2. Repeat it with `cursor` set to the `nextCursor` of the response, keeping `q` and `sort` the same.
+3. Stop when `nextCursor` is `null`.
+
+```json
+{
+  "query": "iphone",
+  "size": 20,
+  "nextCursor": "eyJwaXRJZCI6...",
+  "items": [...]
+}
+```
+
+A cursor is valid for 5 minutes after the last request. An invalid cursor returns `400`, an expired one `410`.
+
 ## Sample Data (Kibana Dev Tools)
 
 Open Kibana at http://localhost:5601, go to **Dev Tools → Console**, and run:
