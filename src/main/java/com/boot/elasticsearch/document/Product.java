@@ -6,7 +6,10 @@ import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 
-@Document(indexName = "products")
+import java.time.Instant;
+
+// alwaysWriteMapping adds new fields to an index that already exists
+@Document(indexName = "products", alwaysWriteMapping = true)
 @Getter
 @Setter
 @Builder
@@ -47,4 +50,7 @@ public class Product {
 
     @Field(type = FieldType.Integer)
     private Integer soldCount;
+
+    @Field(type = FieldType.Date)
+    private Instant createdAt;
 }

@@ -35,7 +35,7 @@ public class ProductSearchService {
      * @param query   search term (e.g. "iphone 15 pro")
      * @param page    1-based page number
      * @param size    items per page (1–100)
-     * @param sortBy  "relevance" | "price_asc" | "price_desc" | "sold_desc"
+     * @param sortBy  "relevance" | "price_asc" | "price_desc" | "sold_desc" | "newest"
      */
     public ProductSearchResponse search(String query, int page, int size, String sortBy) {
         page = Math.max(1, page);
@@ -158,6 +158,8 @@ public class ProductSearchService {
             case "price_asc"  -> builder.withSort(Sort.by(Sort.Direction.ASC,  "price"));
             case "price_desc" -> builder.withSort(Sort.by(Sort.Direction.DESC, "price"));
             case "sold_desc"  -> builder.withSort(Sort.by(Sort.Direction.DESC, "soldCount"));
+            // products without createdAt come last
+            case "newest"     -> builder.withSort(Sort.by(Sort.Direction.DESC, "createdAt"));
             // "relevance" (default) → no explicit sort, ES scores by _score
         }
     }

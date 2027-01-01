@@ -49,7 +49,7 @@ GET /api/products/search?q={query}&page={page}&size={size}&sort={sort}
 | `q`       | required    | search term                                     |
 | `page`    | `1`         | 1-based page number                             |
 | `size`    | `20`        | items per page (max 100)                        |
-| `sort`    | `relevance` | `relevance`, `price_asc`, `price_desc`, `sold_desc` |
+| `sort`    | `relevance` | `relevance`, `price_asc`, `price_desc`, `sold_desc`, `newest` |
 
 ### Example requests
 
@@ -78,6 +78,8 @@ Same search for infinite scroll: no page numbers, no 10 000 result limit, and no
 ```
 GET /api/products/search/cursor?q={query}&size={size}&sort={sort}&cursor={cursor}
 ```
+
+`sort` takes the same values as above, but defaults to `newest`.
 
 1. Send the first request without `cursor`.
 2. Repeat it with `cursor` set to the `nextCursor` of the response, keeping `q` and `sort` the same.
@@ -143,6 +145,8 @@ POST /products/_doc
 ```
 
 ## Index a Product
+
+`createdAt` is set to the current time when it is not sent. Products added directly in Kibana without it come last in `sort=newest`.
 
 ```
 POST /api/products
